@@ -25,6 +25,15 @@ users.get("/alluser",   async (req, resp) => {
   resp.json(users)
 })
 
+users.delete("/deleteuser/:id", async(req , resp)=>{
+  const deleteuser = await User.findByIdAndDelete(req.params.id)
+  resp.json({
+    message : "user delete",
+    
+    
+  })
+})
+
 
 
 

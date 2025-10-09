@@ -22,4 +22,21 @@ info.get("/allinfo",   async (req, resp) => {
   }
 )
 
+info.delete("/deleteinfo/:id", async (req, res) => {
+  try {
+    const deletedData = await Info.findByIdAndDelete(req.params.id);
+
+    if (!deletedData) {
+      return res.status(404).json({ message: "Data not found" });
+    }
+
+    res.json({ message: "Data deleted successfully", deletedData });
+  } catch (err) {
+    res.status(500).json({ message: "Error deleting data", error: err });
+  }
+});
+
+
+
+
 module.exports = info
