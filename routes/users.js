@@ -1,6 +1,7 @@
 const express = require("express")
 const users = express.Router()
 const User = require("../models/usersmodel")
+const authMiddleware = require("../middleware/auth")
 
 
 
@@ -19,7 +20,7 @@ users.post("/addusers", async (req, resp) => {
 })
 
 
-users.get("/alluser", async (req, resp) => {
+users.get("/alluser",   async (req, resp) => {
   const users = await User.find({})
   resp.json(users)
 })
