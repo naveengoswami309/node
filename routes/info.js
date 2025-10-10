@@ -36,6 +36,18 @@ info.delete("/deleteinfo/:id", async (req, res) => {
   }
 });
 
+info.patch("/updateinfo/:id", async(req,resp)=>{
+    try{
+        const updateinfo = await Info.findByIdAndUpdate(req.params.id, req.body, { new: true})
+        if(!updateinfo){
+            return resp.status(404).json({message : "info not found"})
+        }
+        resp.json({message : "info updated successfully", updateinfo})
+    }catch(err){
+        resp.status(500).json({ message: "Error updating info", error: err });
+    }
+})
+
 
 
 
